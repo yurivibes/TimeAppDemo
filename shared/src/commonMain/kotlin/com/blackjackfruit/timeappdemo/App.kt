@@ -20,13 +20,23 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.blackjackfruit.timeappdemo.time.TimeSource
 import com.blackjackfruit.timeappdemo.ui.LandingScreen
 import com.blackjackfruit.timeappdemo.ui.NO_TIME
 import com.blackjackfruit.timeappdemo.ui.TimeScreen
 
+/**
+ * The app. [timeSource] is the server's live time: on a phone,
+ * `MqttTimeSource(<platform ServerTimeTransport>)` (see MainActivity /
+ * MainViewController).
+ */
 @Composable
-@Preview
-fun App(viewModel: TimeViewModel = viewModel { TimeViewModel() }) {
+fun App(timeSource: TimeSource) {
+    App(viewModel { TimeViewModel(timeSource) })
+}
+
+@Composable
+fun App(viewModel: TimeViewModel) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     AppContent(state = state, onShowTime = viewModel::showTime, onBack = viewModel::back)
 }
