@@ -1,19 +1,22 @@
 DIFF: SNAPSHOT initial_screen mask=status_bar,nav_bar
-# Load the hub's answer before the tap: the app asks as the time screen opens,
-# so 10:22 PM is already showing when the slide ends.
+# Publish the server's time before the tap: the app finds the server over mDNS
+# and subscribes to mt/system/time as the time screen opens, and the retained
+# message shows at once. The app shows the "time" string exactly as sent
+# (kept as "10:22 PM" so the time_screen baselines still match).
 ESP32-SERVER: expect
-  GET ${HUB_PATH}/time -> 200 10:22 PM
+  mqtt payload mt/system/time {"time":"10:22 PM"}
 END
 AI: CLICK Button
-WAIT: 2
-# On a fresh iOS install the first hub poll shows the Local Network permission
-# dialog over the time screen. Dismiss it before the SNAPSHOT so the screen
-# settles (the dialog survives an unanswered run and covers the next run's
-# first screen too).
+# Discovery + MQTT connect take a few seconds on a fresh start.
+WAIT: 5
+# On a fresh iOS install the first mDNS browse shows the Local Network
+# permission dialog over the time screen. Dismiss it before the SNAPSHOT so the
+# screen settles (the dialog survives an unanswered run and covers the next
+# run's first screen too). The app retries after the user allows it.
 IF IOS:
 AI: VERIFY There is a permission dialog asking to find devices on local networks
 AI: CLICK the Allow button (OK on iPhone)
-WAIT: 2
+WAIT: 5
 END IF IOS
 # The gesture-bar handle changes shade with the content behind it (nav_bar).
 # The date line changes every day, so it is masked. It sits at a different

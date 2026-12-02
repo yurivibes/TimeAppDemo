@@ -6,6 +6,10 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		6C0C0A1E2F3B4D5E6F708192 /* CocoaMQTT in Frameworks */ = {isa = PBXBuildFile; productRef = 6C0C0A1E2F3B4D5E6F708193 /* CocoaMQTT */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXFileReference section */
 		EB52CB73AC914A1DA1FA9C11 /* TimeAppDemo.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = TimeAppDemo.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
@@ -41,6 +45,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				6C0C0A1E2F3B4D5E6F708192 /* CocoaMQTT in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -85,6 +90,7 @@
 			);
 			name = iosApp;
 			packageProductDependencies = (
+				6C0C0A1E2F3B4D5E6F708193 /* CocoaMQTT */,
 			);
 			productName = iosApp;
 			productReference = EB52CB73AC914A1DA1FA9C11 /* TimeAppDemo.app */;
@@ -114,6 +120,9 @@
 			);
 			mainGroup = 73FE30D3E0290584B6742464;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				6C0C0A1E2F3B4D5E6F708194 /* XCRemoteSwiftPackageReference "CocoaMQTT" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = CBD87F73AB1595A9893058B9 /* Products */;
 			projectDirPath = "";
@@ -368,6 +377,25 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		6C0C0A1E2F3B4D5E6F708194 /* XCRemoteSwiftPackageReference "CocoaMQTT" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/emqx/CocoaMQTT.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 2.4.2;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		6C0C0A1E2F3B4D5E6F708193 /* CocoaMQTT */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 6C0C0A1E2F3B4D5E6F708194 /* XCRemoteSwiftPackageReference "CocoaMQTT" */;
+			productName = CocoaMQTT;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = F734D76F4004E4437A03BCE0 /* Project object */;
 }
