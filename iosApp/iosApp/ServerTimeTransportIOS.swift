@@ -117,7 +117,7 @@ final class ServerTimeTransportIOS: NSObject, ServerTimeTransport {
         client.keepAlive = UInt16(constants.KEEP_ALIVE_S)
         client.cleanSession = true
         client.autoReconnect = false  // browse again instead: the server may have moved
-        client.dispatchQueue = queue
+        client.delegateQueue = queue
         client.didConnectAck = { [weak self] mqtt, ack in
             guard let self, gen == self.generation else { return }
             if ack == .accept {
