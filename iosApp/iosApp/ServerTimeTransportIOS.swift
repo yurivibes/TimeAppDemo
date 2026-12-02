@@ -99,14 +99,18 @@ final class ServerTimeTransportIOS: NSObject, ServerTimeTransport {
         connection.start(queue: queue)
     }
 
+    /// The bare address: NWEndpoint's description adds the interface scope
+    /// (`192.168.125.70%en0`), which the MQTT socket can't resolve.
     private static func address(of endpoint: NWEndpoint?) -> String? {
         guard case let .hostPort(host, _) = endpoint else { return nil }
+        let text: String
         switch host {
-        case let .ipv4(address): return "\(address)"
-        case let .ipv6(address): return "\(address)"
-        case let .name(name, _): return name
+        case let .ipv4(address): text = "\(address)"
+        case let .ipv6(address): text = "\(address)"
+        case let .name(name, _): text = name
         @unknown default: return nil
         }
+        return text.split(separator: "%", maxSplits: 1).first.map(String.init)
     }
 
     // MARK: MQTT
