@@ -20,6 +20,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.navigationevent.NavigationEventInfo
+import androidx.navigationevent.compose.NavigationBackHandler
+import androidx.navigationevent.compose.rememberNavigationEventState
 import com.blackjackfruit.timeappdemo.time.TimeSource
 import com.blackjackfruit.timeappdemo.ui.LandingScreen
 import com.blackjackfruit.timeappdemo.ui.NO_TIME
@@ -60,6 +63,15 @@ fun AppContent(
     // slides out after Back (state is already Landing then).
     val lastTimeState = remember { mutableStateOf<AppState.ShowingTime?>(null) }
     SideEffect { (state as? AppState.ShowingTime)?.let { lastTimeState.value = it } }
+
+    // The system back (Android back gesture / Back key, iOS edge swipe) leaves
+    // the time screen like the Back button. On the landing screen it is not
+    // handled, so Android closes the app as usual.
+    NavigationBackHandler(
+        state = rememberNavigationEventState(NavigationEventInfo.None),
+        isBackEnabled = state is AppState.ShowingTime,
+        onBackCompleted = onBack,
+    )
 
     MaterialTheme {
         // Target only WHICH screen shows. Targeting the whole state restarted
