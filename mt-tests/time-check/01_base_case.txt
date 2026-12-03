@@ -8,7 +8,7 @@ ESP32-SERVER: expect
 END
 AI: CLICK Button
 # Discovery + MQTT connect take a few seconds on a fresh start.
-WAIT: 5
+SYSTEM: WAIT 5
 # On a fresh iOS install the first mDNS browse shows the Local Network
 # permission dialog over the time screen. Dismiss it before the SNAPSHOT so the
 # screen settles (the dialog survives an unanswered run and covers the next
@@ -16,7 +16,7 @@ WAIT: 5
 IF IOS:
 AI: VERIFY There is a permission dialog asking to find devices on local networks
 AI: CLICK the Allow button (OK on iPhone)
-WAIT: 5
+SYSTEM: WAIT 5
 END IF IOS
 # The gesture-bar handle changes shade with the content behind it (nav_bar).
 # The date line changes every day, so it is masked. It sits at a different
@@ -25,6 +25,6 @@ IF ANDROID: DIFF: SNAPSHOT time_screen mask=status_bar,nav_bar,rect:100,505,243,
 IF IOS: DIFF: SNAPSHOT time_screen mask=status_bar,nav_bar,rect:66,340,243,36
 AI: VERIFY There is a time visible of 10:22 PM
 AI: CLICK Back button
-WAIT: 2
+SYSTEM: WAIT 2
 DIFF: SNAPSHOT back_to_start mask=status_bar,nav_bar
 AI: VERIFY A dark button is on screen
