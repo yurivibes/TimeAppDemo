@@ -24,7 +24,9 @@ END IF IOS
 IF ANDROID: DIFF: SNAPSHOT time_screen mask=status_bar,nav_bar,rect:100,505,243,36
 IF IOS: DIFF: SNAPSHOT time_screen mask=status_bar,nav_bar,rect:66,340,243,36
 AI: VERIFY There is a time visible of 10:22 PM
-AI: CLICK Back button
+# Leave the time screen with the system back gesture (edge swipe from the left)
+# instead of the Back button: the app handles it on both platforms.
+MOBILE: SWIPE_BACK
 SYSTEM: WAIT 2
 DIFF: SNAPSHOT back_to_start mask=status_bar,nav_bar
 AI: VERIFY A dark button is on screen
