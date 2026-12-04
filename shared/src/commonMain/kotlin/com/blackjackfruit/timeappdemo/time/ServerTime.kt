@@ -6,14 +6,15 @@ import kotlinx.serialization.json.JsonPrimitive
 
 /**
  * The server's live feed (Esp32-Server docs/server-protocol.md, section 4a):
- * an MQTT broker on the server, found over mDNS. Only the time topic is used.
+ * the MQTT broker at [BROKER_HOST]:[BROKER_PORT] (plain TCP, anonymous).
+ * Only the time topic is used.
  */
 object ServerTime {
-    /** mDNS / DNS-SD service type the server (and the MonkeyTester fake) advertises. */
-    const val SERVICE_TYPE = "_tsserver._tcp"
+    /** The broker's host name. */
+    const val BROKER_HOST = "www.monkeytester.pro"
 
-    /** TXT record key holding the broker's TCP port. */
-    const val TXT_MQTT_PORT = "mqtt"
+    /** The broker's TCP port (plain MQTT, no TLS). */
+    const val BROKER_PORT = 1883
 
     /** Retained, republished every second: `{"time":"10:22PM"}`. */
     const val TIME_TOPIC = "mt/system/time"
@@ -56,11 +57,11 @@ interface ServerTimeListener {
 }
 
 /**
- * The platform part: find the server over mDNS ([ServerTime.SERVICE_TYPE],
- * port from TXT [ServerTime.TXT_MQTT_PORT]), connect to its broker, subscribe
- * to [ServerTime.TIME_TOPIC] and keep reconnecting until [stop].
- * Android: NsdManager + Eclipse Paho. iOS: NWBrowser + CocoaMQTT, written in
- * Swift in iosApp and handed to MainViewController.
+ * The platform part: connect to the broker at [ServerTime.BROKER_HOST]:
+ * [ServerTime.BROKER_PORT], subscribe to [ServerTime.TIME_TOPIC] and keep
+ * reconnecting until [stop].
+ * Android: Eclipse Paho. iOS: CocoaMQTT, written in Swift in iosApp and
+ * handed to MainViewController.
  */
 interface ServerTimeTransport {
     fun start(listener: ServerTimeListener)

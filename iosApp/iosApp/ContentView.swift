@@ -4,7 +4,7 @@ import Shared
 
 struct ComposeView: UIViewControllerRepresentable {
     func makeUIViewController(context: Self.Context) -> UIViewController {
-        // The server's live time: mDNS + MQTT, connected only while the time screen is open.
+        // The server's live time over MQTT, connected only while the time screen is open.
         MainViewControllerKt.MainViewController(transport: ServerTimeTransportIOS())
     }
 

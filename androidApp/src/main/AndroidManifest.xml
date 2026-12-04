@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <!-- The time screen finds the server over mDNS (NsdManager) and reads its
-         time over MQTT on the LAN. -->
+    <!-- The time screen reads the server's time over MQTT
+         (www.monkeytester.pro:1883). -->
     <uses-permission android:name="android.permission.INTERNET" />
 
     <application

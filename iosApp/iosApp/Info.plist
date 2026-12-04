@@ -9,11 +9,5 @@
 		<key>NSAllowsLocalNetworking</key>
 		<true/>
 	</dict>
-	<key>NSBonjourServices</key>
-	<array>
-		<string>_tsserver._tcp</string>
-	</array>
-	<key>NSLocalNetworkUsageDescription</key>
-	<string>TimeAppDemo finds the server on your local network and reads its time.</string>
 </dict>
 </plist>
