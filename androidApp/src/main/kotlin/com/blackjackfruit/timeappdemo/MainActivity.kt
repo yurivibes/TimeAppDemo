@@ -12,9 +12,9 @@ import com.blackjackfruit.timeappdemo.time.TimeSource
 import kotlinx.coroutines.flow.flowOf
 
 class MainActivity : ComponentActivity() {
-    // The server's live time: mDNS + MQTT (connects only while the time screen is open).
+    // The server's live time over MQTT (connects only while the time screen is open).
     private val timeSource: TimeSource by lazy {
-        MqttTimeSource(AndroidServerTimeTransport(applicationContext))
+        MqttTimeSource(AndroidServerTimeTransport())
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
