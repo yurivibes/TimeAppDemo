@@ -1,3 +1,4 @@
-# Temp
-onboarding
-device-setup
+# GLOBAL
+REINSTALL_APP: true
+DEVICE: android, physical
+DEVICE: ios, physical
