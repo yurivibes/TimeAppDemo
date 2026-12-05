@@ -1,1 +1,3 @@
-# Blank
+REINSTALL_APP: true
+DEVICE: android, physical
+DEVICE: ios, physical
